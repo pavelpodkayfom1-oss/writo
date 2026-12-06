@@ -1,0 +1,25 @@
+{
+  "name": "writo-desktop",
+  "version": "1.0.0",
+  "description": "Writo desktop app",
+  "main": "main.js",
+  "author": "Writo",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.writo.desktop",
+    "productName": "Writo",
+    "files": ["main.js", "preload.js", "package.json"],
+    "directories": { "buildResources": "build", "output": "dist" },
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.png", "artifactName": "Writo-Setup.${ext}" },
+    "nsis": { "oneClick": true, "perMachine": false, "deleteAppDataOnUninstall": false, "createDesktopShortcut": true },
+    "mac": { "target": ["dmg"], "icon": "build/icon.png", "category": "public.app-category.education", "artifactName": "Writo.${ext}", "identity": null }
+  }
+}
