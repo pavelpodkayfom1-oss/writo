@@ -9,9 +9,9 @@ jobs:
       matrix:
         include:
           - os: windows-latest
-            flag: —win
+            flag: -w
           - os: macos-latest
-            flag: —mac
+            flag: -m
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: 20
       - run: npm install
-      - run: npx electron-builder ${{ matrix.flag }} —publish never
+      - run: npx electron-builder ${{ matrix.flag }} -p never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: false
       - uses: actions/upload-artifact@v4
