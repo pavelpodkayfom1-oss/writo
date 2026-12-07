@@ -1,6 +1,6 @@
 {
   "name": "writo-desktop",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Writo desktop app",
   "main": "main.js",
   "author": "Writo",
@@ -16,10 +16,43 @@
   "build": {
     "appId": "com.writo.desktop",
     "productName": "Writo",
-    "files": ["main.js", "preload.js", "package.json"],
-    "directories": { "buildResources": "build", "output": "dist" },
-    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.png", "artifactName": "Writo-Setup.${ext}" },
-    "nsis": { "oneClick": true, "perMachine": false, "deleteAppDataOnUninstall": false, "createDesktopShortcut": true },
-    "mac": { "target": ["dmg"], "icon": "build/icon.png", "category": "public.app-category.education", "artifactName": "Writo.${ext}", "identity": null }
+    "files": [
+      "main.js",
+      "preload.js",
+      "splash.html",
+      "build/icon.png",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "Writo-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "deleteAppDataOnUninstall": false,
+      "createDesktopShortcut": true
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "icon": "build/icon.png",
+      "category": "public.app-category.education",
+      "artifactName": "Writo.${ext}",
+      "identity": null
+    }
   }
 }
