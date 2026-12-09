@@ -1,4 +1,4 @@
-const { app, BrowserWindow, session, desktopCapturer, shell, Menu } = require('electron');
+const { app, BrowserWindow, session, desktopCapturer, shell, Menu, Notification } = require('electron');
 const path = require('path');
 
 // === ADDRESS OF THE SITE ===
@@ -16,6 +16,7 @@ let win = null;
 let splash = null;
 const t0 = Date.now();
 let revealed = false;
+let updNote = null; // keeps the "update ready" notification alive until it is clicked
 
 function openOutside(url) {
   try {
@@ -96,6 +97,32 @@ function createMain() {
   win.on('closed', () => { win = null; });
 }
 
+// === AUTO-UPDATE (Windows) ===
+// New versions are taken from GitHub Releases (see README). The site itself needs no update:
+// it is always loaded live. This only updates the app shell (the .exe).
+function setupUpdates() {
+  if (!app.isPackaged || process.platform !== 'win32') return;
+  let autoUpdater;
+  try { autoUpdater = require('electron-updater').autoUpdater; } catch (e) { return; }
+  autoUpdater.logger = null;
+  autoUpdater.autoDownload = true;
+  autoUpdater.autoInstallOnAppQuit = true; // installs silently when the app is closed
+  autoUpdater.on('error', () => { /* no internet or no release yet - just try again later */ });
+  autoUpdater.on('update-downloaded', (info) => {
+    try {
+      updNote = new Notification({
+        title: 'Writo',
+        body: 'Скачано обновление ' + info.version + '. Нажми, чтобы перезапустить и обновить, или оно поставится само при следующем запуске.'
+      });
+      updNote.on('click', () => { try { autoUpdater.quitAndInstall(true, true); } catch (e) { /* ignore */ } });
+      updNote.show();
+    } catch (e) { /* ignore */ }
+  });
+  const check = () => { try { autoUpdater.checkForUpdates().catch(() => {}); } catch (e) { /* ignore */ } };
+  setTimeout(check, 20000);
+  setInterval(check, 4 * 60 * 60 * 1000);
+}
+
 app.whenReady().then(() => {
   session.defaultSession.setPermissionRequestHandler((wc, perm, cb) => {
     cb(['media', 'display-capture', 'fullscreen', 'clipboard-sanitized-write', 'notifications'].includes(perm));
@@ -105,6 +132,7 @@ app.whenReady().then(() => {
   });
   makeSplash();
   createMain();
+  setupUpdates();
   app.on('activate', () => { if (!BrowserWindow.getAllWindows().length) { makeSplash(); createMain(); } });
 });
 app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });

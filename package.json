@@ -1,6 +1,6 @@
 {
   "name": "writo-desktop",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Writo desktop app",
   "main": "main.js",
   "author": "Writo",
@@ -8,6 +8,9 @@
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
   },
   "devDependencies": {
     "electron": "^33.2.0",
@@ -27,6 +30,13 @@
       "buildResources": "build",
       "output": "dist"
     },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "pavelpodkayfom1-oss",
+        "repo": "writo"
+      }
+    ],
     "win": {
       "target": [
         {
