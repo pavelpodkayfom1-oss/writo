@@ -12,6 +12,8 @@ on:
       - "preload.js"
       - "splash.html"
       - "package.json"
+      - "room.css"
+      - "whatsnew.json"
       - "build/**"
 
 permissions:
@@ -73,6 +75,8 @@ jobs:
 
   release:
     needs: build
+    # a failure of only the Mac build (GitHub Mac runners are often busy) must not block the Windows release
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - name: Download build files
@@ -82,12 +86,17 @@ jobs:
           path: dist
           merge-multiple: true
 
+      - name: Check that the Windows installer exists
+        run: |
+          ls -la dist
+          test -n "$(ls dist/*.exe 2>/dev/null)"
+
       - name: Attach files to the release you published
         if: github.event_name == 'release'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.event.release.tag_name }}
-          fail_on_unmatched_files: true
+          fail_on_unmatched_files: false
           files: |
             dist/*.exe
             dist/*.dmg
@@ -102,7 +111,7 @@ jobs:
           name: Writo 1.2.${{ github.run_number }}
           target_commitish: ${{ github.sha }}
           generate_release_notes: true
-          fail_on_unmatched_files: true
+          fail_on_unmatched_files: false
           files: |
             dist/*.exe
             dist/*.dmg
