@@ -1,5 +1,7 @@
-const { app, BrowserWindow, session, desktopCapturer, shell, Menu, Notification } = require('electron');
+const { app, BrowserWindow, session, desktopCapturer, shell, Menu, Notification, protocol, net } = require('electron');
 const path = require('path');
+const fs = require('fs');
+const { pathToFileURL } = require('url');
 
 // === ADDRESS OF THE SITE ===
 const SITE = 'https://writingbyhermano.pavelpodkayfom1.workers.dev';
@@ -17,6 +19,54 @@ let splash = null;
 const t0 = Date.now();
 let revealed = false;
 let updNote = null; // keeps the "update ready" notification alive until it is clicked
+
+// === SHARP BACKGROUND PICTURES ===
+// The site pictures are blurry in the app, so the app downloads sharp photos once
+// (kept in the user data folder) and puts them over the site pictures.
+protocol.registerSchemesAsPrivileged([
+  { scheme: 'writo', privileges: { standard: true, secure: true, supportFetchAPI: true, bypassCSP: true } }
+]);
+const PICS = {
+  'hall.jpg': 'https://images.unsplash.com/photo-1639133037499-31d957fad7fd?w=2400&q=90&fm=jpg&fit=crop&sat=-100&con=8',
+  'bigben.jpg': 'https://images.unsplash.com/photo-1582332766571-17ee0568025d?w=2000&q=90&fm=jpg&fit=crop&sat=-100&con=15'
+};
+const PIC_CSS =
+  '.qsb{content:url(writo://p/bigben.jpg)!important;object-fit:cover!important;object-position:50% 28%!important}' +
+  ':root[data-th=light] .hbgimg{display:block!important;content:url(writo://p/hall.jpg)!important;object-fit:cover;object-position:50% 25%;mix-blend-mode:multiply;opacity:.6!important;filter:sepia(.3) contrast(1.05)}';
+let picsReady = false;
+const picDir = () => path.join(app.getPath('userData'), 'pics-v1');
+
+async function fetchPics() {
+  const dir = picDir();
+  try { fs.mkdirSync(dir, { recursive: true }); } catch (e) { return false; }
+  let ok = true;
+  for (const name of Object.keys(PICS)) {
+    const f = path.join(dir, name);
+    try { if (fs.statSync(f).size > 20000) continue; } catch (e) { /* not downloaded yet */ }
+    try {
+      const r = await net.fetch(PICS[name]);
+      if (!r.ok) throw new Error('http ' + r.status);
+      const buf = Buffer.from(await r.arrayBuffer());
+      if (buf.length < 20000) throw new Error('too small');
+      fs.writeFileSync(f, buf);
+    } catch (e) { ok = false; }
+  }
+  return ok;
+}
+
+function applyPics() {
+  if (!picsReady || !win || win.isDestroyed()) return;
+  win.webContents.insertCSS(PIC_CSS).catch(() => {});
+}
+
+function setupPics() {
+  protocol.handle('writo', (req) => {
+    const name = path.basename(new URL(req.url).pathname);
+    if (!PICS[name]) return new Response('', { status: 404 });
+    return net.fetch(pathToFileURL(path.join(picDir(), name)).toString());
+  });
+  fetchPics().then((ok) => { picsReady = ok; applyPics(); }).catch(() => {});
+}
 
 function openOutside(url) {
   try {
@@ -84,6 +134,7 @@ function createMain() {
     if (u.host !== HOST) { e.preventDefault(); openOutside(url); }
   });
 
+  win.webContents.on('dom-ready', applyPics);
   win.webContents.once('did-finish-load', () => setTimeout(reveal, 700));
   setTimeout(reveal, 9000); // never stay hidden
 
@@ -130,6 +181,7 @@ app.whenReady().then(() => {
   session.defaultSession.setDisplayMediaRequestHandler((req, cb) => {
     desktopCapturer.getSources({ types: ['screen'] }).then(s => cb({ video: s[0] })).catch(() => cb({}));
   });
+  setupPics();
   makeSplash();
   createMain();
   setupUpdates();
