@@ -1,0 +1,21 @@
+{
+  "title": { "ru": "Writo обновлён", "en": "Writo has been updated", "uz": "Writo yangilandi" },
+  "button": { "ru": "Отлично", "en": "Got it", "uz": "Zo'r" },
+  "items": [
+    {
+      "icon": "🖼️",
+      "t": { "ru": "Чёткие картинки", "en": "Sharp pictures", "uz": "Aniq rasmlar" },
+      "d": { "ru": "Big Ben и фон в светлой теме теперь в высоком качестве.", "en": "Big Ben and the light theme background are now high quality.", "uz": "Big Ben va yorug' mavzu foni endi yuqori sifatda." }
+    },
+    {
+      "icon": "🔔",
+      "t": { "ru": "Окно «Что нового»", "en": "What's new window", "uz": "\"Yangiliklar\" oynasi" },
+      "d": { "ru": "После обновления ты сразу увидишь, что изменилось.", "en": "After an update you will see right away what changed.", "uz": "Yangilanishdan keyin nima o'zgarganini darrov ko'rasiz." }
+    },
+    {
+      "icon": "⚡",
+      "t": { "ru": "Автообновление", "en": "Auto-update", "uz": "Avto-yangilanish" },
+      "d": { "ru": "Новые версии скачиваются сами и ставятся при закрытии.", "en": "New versions download by themselves and install when you close the app.", "uz": "Yangi versiyalar o'zi yuklanadi va ilovani yopganda o'rnatiladi." }
+    }
+  ]
+}
