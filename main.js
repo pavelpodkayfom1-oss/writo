@@ -33,8 +33,12 @@ const PICS = {
 };
 const PIC_CSS =
   '.qsb{content:url(writo://p/bigben.jpg)!important;object-fit:cover!important;object-position:50% 30%!important;mix-blend-mode:normal!important;opacity:1!important;filter:none!important}' +
-  ':root[data-th=light] .hbgimg{display:block!important;content:url(writo://p/hall.jpg)!important;position:fixed!important;top:0!important;left:0!important;right:auto!important;bottom:auto!important;width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;transform:none!important;border-radius:0!important;object-fit:cover!important;object-position:60% 25%!important;mix-blend-mode:multiply;opacity:.8!important;filter:grayscale(.35) sepia(.25) contrast(1.05);pointer-events:none;' +
+  ':root[data-th=light] .hbgimg{display:block!important;content:url(writo://p/hall.jpg)!important;position:fixed!important;top:0!important;left:290px!important;right:auto!important;bottom:auto!important;width:calc(100vw - 290px)!important;height:100vh!important;max-width:none!important;max-height:none!important;transform:none!important;border-radius:0!important;object-fit:cover!important;object-position:60% 25%!important;mix-blend-mode:multiply;opacity:.8!important;filter:grayscale(.35) sepia(.25) contrast(1.05);pointer-events:none;' +
   '-webkit-mask-image:linear-gradient(90deg,transparent 12%,rgba(0,0,0,.55) 42%,#000 72%),linear-gradient(180deg,#000 35%,transparent 92%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 12%,rgba(0,0,0,.55) 42%,#000 72%),linear-gradient(180deg,#000 35%,transparent 92%);mask-composite:intersect}';
+const SB_CSS =
+  ':root[data-th=light] body.app .sb{background:linear-gradient(180deg,#f7f1e3 0%,#f1e8d6 100%)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-right:1px solid rgba(110,85,50,.16)!important}' +
+  ':root:not([data-th=light]) body.app .sb{background:linear-gradient(180deg,#0e0e15 0%,#09090e 100%)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-right:1px solid rgba(255,255,255,.07)!important}' +
+  'body.app .sb .sblogo svg,body.app .sb .sblogo img,body.app .sb .sblogo .fe,body.app .sb .sblogo>*:not(b){background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;outline:0!important}';
 let picsReady = false;
 const picDir = () => path.join(app.getPath('userData'), 'pics-v2');
 
@@ -57,8 +61,9 @@ async function fetchPics() {
 }
 
 function applyPics() {
-  if (!picsReady || !win || win.isDestroyed()) return;
-  win.webContents.insertCSS(PIC_CSS).catch(() => {});
+  if (!win || win.isDestroyed()) return;
+  win.webContents.insertCSS(SB_CSS).catch(() => {});
+  if (picsReady) win.webContents.insertCSS(PIC_CSS).catch(() => {});
 }
 
 function setupPics() {
