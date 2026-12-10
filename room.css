@@ -1,0 +1,46 @@
+/* Room seats: glass cards with a character (injected by main.js) */
+html body #rmov{counter-reset:rmseat}
+html body #rmov .rmdesk{display:flex!important;justify-content:center!important;gap:18px!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+html body #rmov .rmdesk::before,html body #rmov .rmdesk::after{display:none!important}
+html body #rmov .rmrow{display:flex!important;justify-content:center!important;gap:40px!important;margin:6px 0 20px!important}
+html body #rmov .rmteach{margin:34px 0 10px!important}
+html body #rmov .rmseat{position:relative!important;display:block!important;width:172px!important;height:112px!important;min-height:0!important;margin:46px 0 0!important;padding:0!important;border-radius:24px!important;
+background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.025))!important;border:1px solid rgba(255,255,255,.6)!important;
+box-shadow:0 0 18px rgba(255,255,255,.32),0 0 2px rgba(255,255,255,.7),inset 0 0 24px rgba(255,255,255,.07)!important;
+-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .2s,box-shadow .2s;transform:none!important;opacity:1!important;filter:none!important;z-index:auto!important}
+html body #rmov .rmseat:not(.emp):hover{box-shadow:0 0 26px rgba(255,255,255,.5),0 0 2px rgba(255,255,255,.8),inset 0 0 24px rgba(255,255,255,.1)!important}
+html body #rmov .rmrow .rmseat{counter-increment:rmseat}
+/* character */
+html body #rmov .rmseat .rmav{position:absolute!important;left:50%!important;top:-40px!important;transform:translateX(-50%)!important;width:104px!important;height:104px!important;margin:0!important;padding:0!important;
+background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23fbfbfd%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23a4a4b1%27%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%27s%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%272%27%20stdDeviation%3D%272%27%20flood-opacity%3D%27.35%27%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cg%20filter%3D%27url%28%23s%29%27%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2730%27%20r%3D%2722%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Cpath%20d%3D%27M7%20100C7%2067%2027%2056%2050%2056s43%2011%2043%2044z%27%20fill%3D%27url%28%23g%29%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;font-size:0!important;line-height:0!important;color:transparent!important;filter:none!important;display:block!important;overflow:visible!important}
+html body #rmov .rmseat.off .rmav{opacity:.45!important;filter:grayscale(1)!important}
+html body #rmov .rmseat.emp{border-color:rgba(255,255,255,.1)!important;box-shadow:inset 0 0 20px rgba(255,255,255,.02)!important;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01))!important}
+html body #rmov .rmseat.emp .rmav{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2052%2042%27%3E%3Cg%20fill%3D%27%238a8a97%27%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%2712%27%20r%3D%279%27%2F%3E%3Cpath%20d%3D%27M3%2040c0-11%208-17%2017-17s17%206%2017%2017z%27%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%27M42%2012v16M34%2020h16%27%20stroke%3D%27%238a8a97%27%20stroke-width%3D%274.5%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat!important;width:48px!important;height:40px!important;top:16px!important;opacity:.9!important}
+/* name pill */
+html body #rmov .rmseat .rmtag,html body #rmov .rmseat>.rmnk{position:absolute!important;left:10px!important;right:10px!important;bottom:9px!important;top:auto!important;width:auto!important;transform:none!important;height:34px!important;
+display:flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;margin:0!important;padding:0 8px!important;border-radius:99px!important;
+background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,255,255,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)!important;
+-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:3!important}
+html body #rmov .rmseat .rmnk{position:static!important;transform:none!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;height:auto!important;
+color:#fff!important;font-size:13px!important;font-weight:600!important;letter-spacing:.01em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #rmov .rmseat:not(.emp) .rmtag::after{content:counter(rmseat);flex:none;min-width:22px;height:22px;border-radius:99px;background:rgba(255,255,255,.12);color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
+html body #rmov .rmteach .rmseat .rmtag::after{display:none}
+html body #rmov .rmseat.emp .rmtag,html body #rmov .rmseat.emp>.rmnk{background:rgba(255,255,255,.04)!important;border-color:rgba(255,255,255,.08)!important;box-shadow:none!important}
+html body #rmov .rmseat.emp .rmnk{color:rgba(255,255,255,.5)!important;font-size:14px!important}
+html body #rmov .rmseat.me .rmtag{background:#fff!important;border-color:#fff!important;box-shadow:0 0 18px rgba(255,255,255,.45)!important}
+html body #rmov .rmseat.me .rmnk{color:#0a0a0b!important}
+html body #rmov .rmseat.me .rmtag::after{background:rgba(0,0,0,.1);color:#0a0a0b}
+html body #rmov .rmseat.off .rmtag{opacity:.55!important}
+/* real name (admin) under the card */
+html body #rmov .rmseat .rmrn{position:absolute!important;left:0;right:0;bottom:-20px;text-align:center;font-size:11px;color:rgba(255,255,255,.55);max-width:none!important;margin:0!important;padding:0!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* online dot */
+html body #rmov .rmseat:not(.emp):not(.off)::after{content:"";position:absolute;top:-4px;right:-5px;width:13px;height:13px;border-radius:50%;background:#2ee66b;box-shadow:0 0 12px #2ee66b,0 0 0 2px rgba(0,0,0,.35);z-index:5}
+/* teacher: crown + stronger glow */
+html body #rmov .rmteach .rmseat{border-color:rgba(255,255,255,.85)!important;box-shadow:0 0 26px rgba(255,255,255,.5),0 0 3px #fff,inset 0 0 26px rgba(255,255,255,.09)!important}
+html body #rmov .rmteach .rmseat::before{content:"";position:absolute;top:-72px;left:50%;transform:translateX(-50%);width:50px;height:34px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2060%2040%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27c%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23ffffff%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23cfcfd8%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%27M4%2034L8%2010l14%2014L30%204l8%2020L52%2010l4%2024z%27%20fill%3D%27url%28%23c%29%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27%2F%3E%3Crect%20x%3D%275%27%20y%3D%2734%27%20width%3D%2750%27%20height%3D%275%27%20rx%3D%272.5%27%20fill%3D%27url%28%23c%29%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;filter:drop-shadow(0 0 8px rgba(255,255,255,.8));z-index:5}
+@media(max-width:560px){
+html body #rmov .rmseat{width:112px!important;height:96px!important;margin-top:40px!important}
+html body #rmov .rmseat .rmav{width:88px!important;height:88px!important;top:-34px!important}
+html body #rmov .rmseat .rmtag,html body #rmov .rmseat>.rmnk{height:30px!important;bottom:7px!important}
+html body #rmov .rmrow{gap:20px!important}html body #rmov .rmdesk{gap:10px!important}
+}

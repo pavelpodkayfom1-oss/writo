@@ -63,6 +63,7 @@ async function fetchPics() {
 function applyPics() {
   if (!win || win.isDestroyed()) return;
   win.webContents.insertCSS(SB_CSS).catch(() => {});
+  try { win.webContents.insertCSS(fs.readFileSync(path.join(__dirname, 'room.css'), 'utf8')).catch(() => {}); } catch (e) { /* ignore */ }
   if (picsReady) win.webContents.insertCSS(PIC_CSS).catch(() => {});
 }
 

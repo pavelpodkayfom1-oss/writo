@@ -24,6 +24,7 @@
       "preload.js",
       "splash.html",
       "whatsnew.json",
+      "room.css",
       "build/icon.png",
       "package.json"
     ],
