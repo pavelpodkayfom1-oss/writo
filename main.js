@@ -21,20 +21,21 @@ let revealed = false;
 let updNote = null; // keeps the "update ready" notification alive until it is clicked
 
 // === SHARP BACKGROUND PICTURES ===
-// The site pictures are blurry in the app, so the app downloads sharp photos once
-// (kept in the user data folder) and puts them over the site pictures.
+// Real high-resolution photos (Unsplash). The app downloads them once on first start,
+// keeps them in the user data folder and shows them instead of the blurry site pictures.
+// If the download fails nothing changes: the site pictures stay.
 protocol.registerSchemesAsPrivileged([
   { scheme: 'writo', privileges: { standard: true, secure: true, supportFetchAPI: true, bypassCSP: true } }
 ]);
 const PICS = {
-  'hall.jpg': 'https://images.unsplash.com/photo-1639133037499-31d957fad7fd?w=2400&q=90&fm=jpg&fit=crop&sat=-100&con=8',
-  'bigben.jpg': 'https://images.unsplash.com/photo-1582332766571-17ee0568025d?w=2000&q=90&fm=jpg&fit=crop&sat=-100&con=15'
+  'hall.jpg': 'https://images.unsplash.com/photo-1639133037499-31d957fad7fd?w=2600&q=92&fm=jpg&fit=crop',
+  'bigben.jpg': 'https://images.unsplash.com/photo-1582332766571-17ee0568025d?w=2200&q=92&fm=jpg&fit=crop'
 };
 const PIC_CSS =
-  '.qsb{content:url(writo://p/bigben.jpg)!important;object-fit:cover!important;object-position:50% 28%!important}' +
-  ':root[data-th=light] .hbgimg{display:block!important;content:url(writo://p/hall.jpg)!important;object-fit:cover;object-position:50% 25%;mix-blend-mode:multiply;opacity:.6!important;filter:sepia(.3) contrast(1.05)}';
+  '.qsb{content:url(writo://p/bigben.jpg)!important;object-fit:cover!important;object-position:50% 30%!important;mix-blend-mode:normal!important;opacity:1!important;filter:none!important}' +
+  ':root[data-th=light] .hbgimg{display:block!important;content:url(writo://p/hall.jpg)!important;object-fit:cover;object-position:50% 30%;mix-blend-mode:multiply;opacity:.85!important;filter:grayscale(.4) sepia(.25) contrast(1.05)}';
 let picsReady = false;
-const picDir = () => path.join(app.getPath('userData'), 'pics-v1');
+const picDir = () => path.join(app.getPath('userData'), 'pics-v2');
 
 async function fetchPics() {
   const dir = picDir();
@@ -42,12 +43,12 @@ async function fetchPics() {
   let ok = true;
   for (const name of Object.keys(PICS)) {
     const f = path.join(dir, name);
-    try { if (fs.statSync(f).size > 20000) continue; } catch (e) { /* not downloaded yet */ }
+    try { if (fs.statSync(f).size > 50000) continue; } catch (e) { /* not downloaded yet */ }
     try {
       const r = await net.fetch(PICS[name]);
       if (!r.ok) throw new Error('http ' + r.status);
       const buf = Buffer.from(await r.arrayBuffer());
-      if (buf.length < 20000) throw new Error('too small');
+      if (buf.length < 50000) throw new Error('too small');
       fs.writeFileSync(f, buf);
     } catch (e) { ok = false; }
   }
