@@ -36,8 +36,8 @@ const PIC_CSS =
   ':root[data-th=light] .hbgimg{display:block!important;content:url(writo://p/hall.jpg)!important;position:fixed!important;top:0!important;left:290px!important;right:auto!important;bottom:auto!important;width:calc(100vw - 290px)!important;height:100vh!important;max-width:none!important;max-height:none!important;transform:none!important;border-radius:0!important;object-fit:cover!important;object-position:60% 25%!important;mix-blend-mode:multiply;opacity:.8!important;filter:grayscale(.35) sepia(.25) contrast(1.05);pointer-events:none;' +
   '-webkit-mask-image:linear-gradient(90deg,transparent 12%,rgba(0,0,0,.55) 42%,#000 72%),linear-gradient(180deg,#000 35%,transparent 92%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 12%,rgba(0,0,0,.55) 42%,#000 72%),linear-gradient(180deg,#000 35%,transparent 92%);mask-composite:intersect}';
 const SB_CSS =
-  ':root[data-th=light] body.app .sb{background:linear-gradient(180deg,#f7f1e3 0%,#f1e8d6 100%)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-right:1px solid rgba(110,85,50,.16)!important}' +
-  ':root:not([data-th=light]) body.app .sb{background:linear-gradient(180deg,#0e0e15 0%,#09090e 100%)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-right:1px solid rgba(255,255,255,.07)!important}' +
+  /* the dark theme draws the W as a big image (about 105 px); make it the same size as in the light theme so the menu starts at the same height */
+  'body.app .sb .sblogo img{display:block!important;width:78px!important;height:58px!important;margin:-8px auto -6px!important;object-fit:contain!important}' +
   'body.app .sb .sblogo svg,body.app .sb .sblogo img,body.app .sb .sblogo .fe,body.app .sb .sblogo>*:not(b){background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;outline:0!important}';
 let picsReady = false;
 const picDir = () => path.join(app.getPath('userData'), 'pics-v2');
