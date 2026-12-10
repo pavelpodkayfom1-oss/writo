@@ -36,9 +36,13 @@ const PIC_CSS =
   ':root[data-th=light] .hbgimg{display:block!important;content:url(writo://p/hall.jpg)!important;position:fixed!important;top:0!important;left:290px!important;right:auto!important;bottom:auto!important;width:calc(100vw - 290px)!important;height:100vh!important;max-width:none!important;max-height:none!important;transform:none!important;border-radius:0!important;object-fit:cover!important;object-position:60% 25%!important;mix-blend-mode:multiply;opacity:.8!important;filter:grayscale(.35) sepia(.25) contrast(1.05);pointer-events:none;' +
   '-webkit-mask-image:linear-gradient(90deg,transparent 12%,rgba(0,0,0,.55) 42%,#000 72%),linear-gradient(180deg,#000 35%,transparent 92%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 12%,rgba(0,0,0,.55) 42%,#000 72%),linear-gradient(180deg,#000 35%,transparent 92%);mask-composite:intersect}';
 const SB_CSS =
-  /* the dark theme draws the W as a big image (about 105 px); make it the same size as in the light theme so the menu starts at the same height */
-  'body.app .sb .sblogo img{display:block!important;width:78px!important;height:58px!important;margin:-8px auto -6px!important;object-fit:contain!important}' +
-  'body.app .sb .sblogo svg,body.app .sb .sblogo img,body.app .sb .sblogo .fe,body.app .sb .sblogo>*:not(b){background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;outline:0!important}';
+  /* dark theme: the W is drawn as a big image; make it the same size as the light-theme W so the menu starts at the same height */
+  ':root:not([data-th=light]) body.app .sb .sblogo img{display:block!important;width:78px!important;height:58px!important;margin:-8px auto -6px!important;object-fit:contain!important}' +
+  /* light theme: only ONE logo (the brown W). Hide the silver image and the picture at the bottom of the sidebar */
+  ':root[data-th=light] body.app .sb .sblogo img{display:none!important}' +
+  ':root[data-th=light] body.app .sb{background-image:none!important}' +
+  ':root[data-th=light] body.app .sb::before,:root[data-th=light] body.app .sb::after,:root[data-th=light] body.app .sb>img,:root[data-th=light] body.app .sb [class*=sbimg],:root[data-th=light] body.app .sb [class*=sbbg],:root[data-th=light] body.app .sb [class*=sbpic],:root[data-th=light] body.app .sb [class*=mount],:root[data-th=light] body.app .sb [class*=bgimg]{display:none!important;background-image:none!important}' +
+  'body.app .sb .sblogo svg,body.app .sb .sblogo .fe{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;outline:0!important}';
 let picsReady = false;
 const picDir = () => path.join(app.getPath('userData'), 'pics-v2');
 
