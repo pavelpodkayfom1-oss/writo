@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Writo</title>
+<style>
+/* Загрузочный экран Writo: буква W дорисовывается пером.
+   Вставь блок #splash в свою страницу, а чтобы убрать его после загрузки:
+   document.getElementById('splash').classList.add('done'); */
+html,body{height:100%;margin:0}
+body{background:#0a0a0b;font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+#splash{position:fixed;inset:0;display:grid;place-items:center;align-content:center;gap:22px;
+  background:radial-gradient(120% 90% at 15% 0%,#232327 0%,#0a0a0b 58%);color:#f2f2f4;
+  transition:opacity .5s ease,visibility .5s}
+#splash.done{opacity:0;visibility:hidden}
+#splash svg{width:112px;height:112px;fill:none;stroke:#fff;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:130;stroke-dashoffset:130;filter:drop-shadow(0 0 12px #ffffff70);
+  animation:draw 2.8s ease-in-out infinite}
+#splash .word{font-size:14px;font-weight:600;letter-spacing:.46em;padding-left:.46em;color:#cfcfd4;
+  animation:word 2.8s ease-in-out infinite}
+@keyframes draw{0%{stroke-dashoffset:130;opacity:1}55%,80%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes word{0%,15%{opacity:.35}55%,80%{opacity:1}100%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){#splash svg{animation:none;stroke-dashoffset:0}#splash .word{animation:none}}
+</style>
+</head>
+<body>
+<div id="splash" role="status" aria-label="Загрузка">
+  <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 14 L19 48 L32 24 L45 48 L56 14"/></svg>
+  <div class="word">Writo</div>
+</div>
+</body>
+</html>
