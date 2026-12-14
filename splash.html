@@ -4,27 +4,64 @@
 html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-family:-apple-system,"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-app-region:drag}
 body{display:flex;align-items:center;justify-content:center;transition:opacity .5s ease,transform .5s ease}
 body.out{opacity:0;transform:scale(1.05)}
-.card{position:relative;width:400px;height:400px;border-radius:46px;overflow:hidden;background:linear-gradient(180deg,#141416,#08080a);box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:cin .8s cubic-bezier(.2,.9,.25,1) both}
-@keyframes cin{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
-.glass{position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 0,rgba(255,255,255,.08),rgba(255,255,255,0))}
-.logo{position:relative;width:150px;height:150px;margin-bottom:28px;display:grid;place-items:center;animation:pop 1s .15s cubic-bezier(.2,1.25,.3,1) both}
-@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
-.logo svg{width:110px;height:auto;filter:drop-shadow(0 10px 22px rgba(0,0,0,.6));animation:bob 3s 1.2s ease-in-out infinite}
+/* No outer box-shadow on purpose: the window is transparent and barely bigger than the card, so a shadow would be cut
+   by the window edge and show as a dark rectangle. All depth is drawn inside the card. */
+.card{position:relative;width:400px;height:400px;border-radius:46px;overflow:hidden;background:linear-gradient(165deg,#15171d,#07070a 64%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.1),inset 0 -34px 64px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:cin .9s cubic-bezier(.2,.9,.25,1) both}
+@keyframes cin{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+
+.top{position:absolute;inset:0;background:radial-gradient(60% 42% at 50% 0,rgba(255,255,255,.1),rgba(255,255,255,0))}
+.sheen{position:absolute;top:0;bottom:0;width:90px;left:-140px;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.09),transparent);animation:sh 4.2s ease-in-out 1.6s infinite}
+@keyframes sh{0%,50%{left:-140px}100%{left:110%}}
+
+/* rising sparks */
+.pt{position:absolute;bottom:-8px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:rgba(214,220,255,.9);box-shadow:0 0 8px rgba(190,200,255,.9);opacity:0;animation:fl var(--t) linear var(--d) infinite}
+@keyframes fl{0%{transform:translate(0,0);opacity:0}15%{opacity:.9}100%{transform:translate(var(--dx),-430px);opacity:0}}
+
+/* orbit rings with comets */
+.orbit{position:absolute;left:50%;top:149px;border-radius:50%;transform:translate(-50%,-50%);border:1px solid rgba(255,255,255,.09)}
+.o-a{width:178px;height:178px;animation:spin 7s linear infinite}
+.o-b{width:214px;height:214px;border-color:rgba(255,255,255,.05);animation:spin 12s linear infinite reverse}
+.orbit::after{content:"";position:absolute;border-radius:50%;background:#fff}
+.o-a::after{top:-4px;left:50%;margin-left:-4px;width:8px;height:8px;box-shadow:0 0 14px 3px rgba(190,200,255,.95)}
+.o-b::after{bottom:-3px;left:50%;margin-left:-3px;width:6px;height:6px;background:#c9d0ff;box-shadow:0 0 12px 2px rgba(150,162,255,.9)}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+/* logo: outline is drawn first, then it fills with liquid silver */
+.logo{position:relative;width:150px;height:150px;margin-bottom:28px;display:grid;place-items:center;animation:pop 1s .1s cubic-bezier(.2,1.25,.3,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+.logo svg{width:112px;height:auto;overflow:visible;filter:drop-shadow(0 10px 22px rgba(0,0,0,.6)) drop-shadow(0 0 18px rgba(170,180,255,.3));animation:bob 3.2s 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-5px)}}
-.ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 55%,rgba(255,255,255,.9) 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:spin 1.6s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.name{font-size:38px;font-weight:700;letter-spacing:.04em;color:#f4f4f7;animation:rise .9s .6s cubic-bezier(.2,.9,.25,1) both}
-.sub{font-size:11px;letter-spacing:.42em;color:rgba(255,255,255,.5);margin-top:10px;padding-left:.42em;animation:rise .9s .8s cubic-bezier(.2,.9,.25,1) both}
-@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.bar{position:absolute;bottom:34px;left:50%;margin-left:-60px;width:120px;height:3px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;animation:rise .8s 1s both}
-.bar i{display:block;height:100%;width:42%;border-radius:3px;background:#e9e9ef;animation:slide 1.3s ease-in-out infinite}
+.w{fill:url(#g);fill-opacity:0;stroke:#fff;stroke-width:.9;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.5s .35s cubic-bezier(.5,0,.25,1) forwards,fillin .9s 1.55s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fillin{to{fill-opacity:1;stroke-opacity:0}}
+
+/* title: letters rise out of blur */
+.name{position:relative;font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-size:42px;font-weight:700;letter-spacing:.01em;color:#f4f4f7;white-space:nowrap}
+.name span{display:inline-block;opacity:0;animation:ltr .85s calc(.9s + var(--i) * .1s) cubic-bezier(.2,.9,.25,1) forwards}
+@keyframes ltr{from{opacity:0;transform:translateY(18px);filter:blur(9px)}to{opacity:1;transform:none;filter:blur(0)}}
+.sub{position:relative;font-size:11px;letter-spacing:.42em;color:rgba(255,255,255,.5);margin-top:10px;padding-left:.42em;animation:subin 1.5s 1.5s cubic-bezier(.2,.9,.25,1) both}
+@keyframes subin{from{opacity:0;letter-spacing:.95em}to{opacity:1;letter-spacing:.42em}}
+
+.bar{position:absolute;bottom:34px;left:50%;margin-left:-70px;width:140px;height:4px;border-radius:4px;background:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden;animation:fade .8s 1.4s both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.bar i{display:block;height:100%;width:42%;border-radius:4px;background:linear-gradient(90deg,#aab4ff,#fff);box-shadow:0 0 12px rgba(190,200,255,.8);animation:slide 1.3s ease-in-out infinite}
 @keyframes slide{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
 </style></head>
 <body>
 <div class="card">
-  <div class="glass"></div>
-  <div class="logo"><span class="ring"></span><svg viewBox="0 0 100 75"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b4b8c8"/></linearGradient></defs><path fill="url(#g)" d="M99.5 1.3L97.2 0L84.4 0.8L82.4 2.5L69.8 30.2L67.1 33.9L64.6 32.7L55.5 14.8L52.5 11.3L50.5 10.6L37.7 10.6L35.4 11.3L34.4 14.8L40.2 28.1L34.2 40.7L32.2 42.5L30.7 42.2L28.1 38.9L21.4 23.4L13.6 9.5L10.6 8L2.8 11.8L0 15.8L0.5 20.4L5.5 31.9L14.8 49.2L19.1 60.1L18.1 62.8L9.3 70.4L8.8 74.1L12.8 74.9L34.7 71.1L38.2 66.8L47 48.5L48.7 47L51.8 49.7L61.1 68.3L64.1 70.4L67.3 70.4L70.6 68.8L75.1 61.6L77.4 54.8L94.5 19.1L99.7 4.3Z"/></svg></div>
-  <div class="name">Writo</div>
+  <div class="top"></div>
+  <div class="sheen"></div>
+  <i class="pt" style="--x:10%;--d:0s;--t:6.5s;--s:3px;--dx:18px"></i>
+  <i class="pt" style="--x:22%;--d:1.4s;--t:7.5s;--s:2px;--dx:-12px"></i>
+  <i class="pt" style="--x:34%;--d:3.1s;--t:6s;--s:4px;--dx:20px"></i>
+  <i class="pt" style="--x:46%;--d:.6s;--t:8s;--s:2px;--dx:-16px"></i>
+  <i class="pt" style="--x:58%;--d:2.2s;--t:6.8s;--s:3px;--dx:14px"></i>
+  <i class="pt" style="--x:70%;--d:4s;--t:7.2s;--s:2px;--dx:-20px"></i>
+  <i class="pt" style="--x:82%;--d:1s;--t:6.2s;--s:4px;--dx:12px"></i>
+  <i class="pt" style="--x:92%;--d:2.7s;--t:7.8s;--s:3px;--dx:-14px"></i>
+  <span class="orbit o-b"></span><span class="orbit o-a"></span>
+  <div class="logo"><svg viewBox="0 0 100 75"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b4b8c8"/></linearGradient></defs><path class="w" pathLength="1" d="M99.5 1.3L97.2 0L84.4 0.8L82.4 2.5L69.8 30.2L67.1 33.9L64.6 32.7L55.5 14.8L52.5 11.3L50.5 10.6L37.7 10.6L35.4 11.3L34.4 14.8L40.2 28.1L34.2 40.7L32.2 42.5L30.7 42.2L28.1 38.9L21.4 23.4L13.6 9.5L10.6 8L2.8 11.8L0 15.8L0.5 20.4L5.5 31.9L14.8 49.2L19.1 60.1L18.1 62.8L9.3 70.4L8.8 74.1L12.8 74.9L34.7 71.1L38.2 66.8L47 48.5L48.7 47L51.8 49.7L61.1 68.3L64.1 70.4L67.3 70.4L70.6 68.8L75.1 61.6L77.4 54.8L94.5 19.1L99.7 4.3Z"/></svg></div>
+  <div class="name"><span style="--i:0">W</span><span style="--i:1">r</span><span style="--i:2">i</span><span style="--i:3">t</span><span style="--i:4">o</span></div>
   <div class="sub">IELTS PRACTICE</div>
   <div class="bar"><i></i></div>
 </div>
